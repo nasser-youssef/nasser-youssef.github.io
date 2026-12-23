@@ -106,7 +106,8 @@
 
   /* section shell */
   section { padding: clamp(40px, 7vw, 72px) 0; }
-  .head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+  .head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; flex-wrap: wrap; }
+  .head .btn.pdf { margin-left: auto; padding: 8px 14px; font-size: 13px; }
   .head h2 { margin: 0; font-size: clamp(22px, 3.6vw, 30px); letter-spacing: -.02em; }
   .head p { margin: 0; color: var(--dim); font-size: 14px; font-family: var(--mono); }
 
@@ -227,7 +228,10 @@
         GitHub
       </a>
       <a class="btn" href="mailto:nassernaser2418514@gmail.com">Email me</a>
-      <a class="btn" href="#cv">CV</a>
+      <a class="btn" href="assets/nasser-youssef-cv.pdf" download="Nasser-Youssef-QA-CV.pdf" type="application/pdf">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a1 1 0 0 1 1 1v7.6l2.3-2.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L7 9.6V2a1 1 0 0 1 1-1ZM2 13a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Z"/></svg>
+        Download CV
+      </a>
     </div>
     <ul class="facts">
       <li><b>13</b> public suites</li>
@@ -395,6 +399,7 @@
     <div class="head">
       <h2>CV</h2>
       <p>experience, education, certifications</p>
+      <a class="btn pdf" href="assets/nasser-youssef-cv.pdf" download="Nasser-Youssef-QA-CV.pdf" type="application/pdf">PDF &middot; 2 pages</a>
     </div>
     <div class="cv">
       <div>

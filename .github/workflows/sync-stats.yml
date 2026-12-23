@@ -1,0 +1,50 @@
+name: sync-stats
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute counts from the GitHub API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, pathlib, urllib.request
+
+          req = urllib.request.Request(
+              "https://api.github.com/users/nasser-youssef/repos?per_page=100",
+              headers={"Accept": "application/vnd.github+json",
+                       "User-Agent": "portfolio-stats",
+                       "Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+          repos = json.load(urllib.request.urlopen(req, timeout=30))
+          public = [r for r in repos if not r["private"]]
+          not_suites = {"nasser-youssef", "nasser-youssef.github.io", "mumayyaz"}
+          suites = [r for r in public if r["name"] not in not_suites]
+          counts = {"repos": len(public), "suites": len(suites)}
+          print("counts:", counts)
+
+          path = pathlib.Path("index.html")
+          html = path.read_text()
+          for key, value in counts.items():
+              html = re.sub(r'(data-stat="%s">)\d+(<)' % key, r'\g<1>%d\g<2>' % value, html)
+          path.write_text(html)
+          PY
+      - name: Commit if the counts moved
+        run: |
+          if git diff --quiet; then echo "counts already correct"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Recompute the public suite and repository counts from the GitHub API"
+          git push

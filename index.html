@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nasser Youssef - QA Engineer and Instructor</title>
+<meta name="description" content="QA engineer in Zagazig, Egypt. Manual and automated testing, API and security testing, performance and accessibility. Thirteen public suites, every number from a run you can repeat." />
+<meta name="theme-color" content="#0D1117" />
+<meta property="og:title" content="Nasser Youssef - QA Engineer and Instructor" />
+<meta property="og:description" content="Thirteen public QA suites: UI automation, API, security, data, performance and accessibility. Every number from a real run." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D1117'/%3E%3Cpath d='M8 21l5-10 5 10' stroke='%2300E5FF' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M18 11h6v10' stroke='%23FF2D95' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #0D1117;
+    --bg-soft: #0B1220;
+    --card: linear-gradient(160deg, #0B1220 0%, #12081A 100%);
+    --line: #1F2A37;
+    --ink: #E6EDF3;
+    --muted: #9FB3C8;
+    --dim: #6B7F95;
+    --cyan: #00E5FF;
+    --pink: #FF2D95;
+    --green: #7CFF6B;
+    --violet: #A855F7;
+    --amber: #F5B942;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --wrap: 1120px;
+    --r: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20% 0 auto 0;
+    height: 620px;
+    background:
+      radial-gradient(600px 300px at 20% 0%, rgba(0,229,255,.14), transparent 70%),
+      radial-gradient(500px 280px at 85% 5%, rgba(255,45,149,.10), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; position: relative; z-index: 1; }
+  @media (max-width: 520px) { .wrap { width: min(100% - 28px, var(--wrap)); } }
+
+  /* top bar */
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(12px);
+    background: rgba(13,17,23,.82);
+    border-bottom: 1px solid rgba(31,42,55,.9);
+  }
+  .bar .wrap { display: flex; align-items: center; gap: 16px; height: 58px; }
+  .brand { font-family: var(--mono); font-size: 14px; letter-spacing: .02em; color: var(--ink); white-space: nowrap; }
+  .brand b { color: var(--cyan); font-weight: 600; }
+  .bar nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+  .bar nav a { color: var(--muted); }
+  .bar nav a:hover { color: var(--ink); text-decoration: none; }
+  @media (max-width: 700px) { .bar nav { gap: 14px; font-size: 13px; } .brand span { display: none; } }
+  @media (max-width: 480px) { .bar nav a:nth-child(4) { display: none; } }
+
+  /* hero */
+  header.hero { padding: clamp(48px, 9vw, 96px) 0 clamp(32px, 6vw, 56px); }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cyan); display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px;
+  }
+  .eyebrow::before { content: ""; width: 34px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--cyan), var(--pink)); }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(38px, 8vw, 68px);
+    line-height: 1.02;
+    letter-spacing: -.03em;
+    font-weight: 700;
+  }
+  h1 em { font-style: normal; background: linear-gradient(92deg, var(--cyan), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { color: var(--muted); font-size: clamp(16px, 2.3vw, 19px); max-width: 62ch; margin: 0 0 28px; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 11px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600;
+    border: 1px solid var(--line); color: var(--ink); background: #111A26;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: #2C3D52; background: #16202E; }
+  .btn.primary { border: 0; color: #041014; background: linear-gradient(92deg, var(--cyan), #7CF3FF); }
+  .btn.primary:hover { background: linear-gradient(92deg, #5CF0FF, var(--cyan)); }
+  .btn svg { width: 16px; height: 16px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 30px 0 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .facts b { color: var(--ink); font-weight: 600; }
+
+  /* section shell */
+  section { padding: clamp(40px, 7vw, 72px) 0; }
+  .head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+  .head h2 { margin: 0; font-size: clamp(22px, 3.6vw, 30px); letter-spacing: -.02em; }
+  .head p { margin: 0; color: var(--dim); font-size: 14px; font-family: var(--mono); }
+
+  /* filters */
+  .filters { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 14px; margin: 0 -2px 10px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; cursor: pointer;
+    padding: 8px 14px; border-radius: 999px; font-family: var(--mono); font-size: 12.5px;
+    color: var(--muted); background: #0E1620; border: 1px solid var(--line);
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .chip:hover { color: var(--ink); border-color: #2C3D52; }
+  .chip[aria-pressed="true"] { color: #041014; background: var(--cyan); border-color: var(--cyan); font-weight: 600; }
+  .chip .n { opacity: .65; margin-left: 6px; }
+
+  /* work grid */
+  .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 620px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: 12px;
+    padding: 20px 20px 18px; border-radius: var(--r);
+    background: var(--card); border: 1px solid var(--line);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .card::before {
+    content: ""; position: absolute; top: 16px; left: 20px; width: 44px; height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--pink));
+  }
+  .card:hover { transform: translateY(-3px); border-color: #2B3B4F; box-shadow: 0 18px 40px -24px rgba(0,229,255,.35); }
+  .card h3 { margin: 14px 0 0; font-family: var(--mono); font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; color: var(--cyan); word-break: break-word; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .nums { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+  .nums li {
+    font-family: var(--mono); font-size: 11.5px; padding: 4px 9px; border-radius: 999px;
+    background: #111A26; border: 1px solid #243244; color: var(--cyan);
+  }
+  .nums li.hot { color: var(--pink); }
+  .nums li.ok { color: var(--green); }
+  .card .stack { margin: auto 0 0; font-family: var(--mono); font-size: 11.5px; color: var(--dim); }
+  .card .go { position: absolute; top: 16px; right: 18px; color: var(--dim); font-size: 15px; }
+  .card:hover .go { color: var(--cyan); }
+  .card[hidden] { display: none; }
+
+  /* teaching */
+  .teach { display: grid; gap: 24px; align-items: center; }
+  @media (min-width: 880px) { .teach { grid-template-columns: 1.05fr 1fr; gap: 40px; } }
+  .video {
+    border-radius: var(--r); overflow: hidden; border: 1px solid var(--line);
+    background: #05080C; box-shadow: 0 30px 60px -40px rgba(0,229,255,.4);
+  }
+  .video video { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; }
+  .teach h2 { margin: 0 0 14px; font-size: clamp(22px, 3.6vw, 30px); letter-spacing: -.02em; }
+  .teach p { color: var(--muted); margin: 0 0 14px; }
+  .teach ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .teach li { margin-bottom: 7px; }
+  .teach li b { color: var(--ink); font-weight: 600; }
+
+  /* cv */
+  .cv { display: grid; gap: 26px; }
+  @media (min-width: 880px) { .cv { grid-template-columns: 1.15fr .85fr; gap: 40px; } }
+  .cv h3 { font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); margin: 0 0 14px; }
+  .role { padding: 0 0 18px 18px; border-left: 2px solid #1E2A38; position: relative; margin-bottom: 18px; }
+  .role:last-child { margin-bottom: 0; }
+  .role::before { content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px rgba(0,229,255,.12); }
+  .role h4 { margin: 0; font-size: 16px; }
+  .role .meta { font-family: var(--mono); font-size: 12px; color: var(--dim); margin: 4px 0 8px; }
+  .role ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .role li { margin-bottom: 5px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+  .panel + .panel { margin-top: 14px; }
+  .skills { display: grid; gap: 12px; }
+  .skill { font-size: 13.5px; }
+  .skill b { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+  .skill span { color: var(--muted); }
+  .certs { margin: 0; padding: 0; list-style: none; }
+  .certs li { font-size: 13.5px; color: var(--muted); padding: 9px 0; border-bottom: 1px solid #1A2431; }
+  .certs li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .certs b { color: var(--ink); font-weight: 600; display: block; }
+  .certs span { font-family: var(--mono); font-size: 11.5px; color: var(--dim); }
+
+  /* footer */
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; margin-top: 20px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+  .foot p { margin: 0; color: var(--dim); font-size: 13px; font-family: var(--mono); }
+  .foot .links { display: flex; gap: 16px; font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="brand"><b>nasser</b><span>@youssef</span></div>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">QA Engineer &middot; Zagazig, Egypt</p>
+    <h1>I test software until the <em>numbers hold</em>.</h1>
+    <p class="lede">
+      Manual and automated testing for web applications, APIs, security, data and performance.
+      I publish <strong>thirteen public suites</strong>, each one with the results of a run you can repeat -
+      not a description of what testing I could do. I also teach: lectures and labs in programming,
+      databases, networking, software engineering and systems analysis.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/nasser-youssef" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+      <a class="btn" href="mailto:nassernaser2418514@gmail.com">Email me</a>
+      <a class="btn" href="#cv">CV</a>
+    </div>
+    <ul class="facts">
+      <li><b>13</b> public suites</li>
+      <li><b>every</b> number from a run</li>
+      <li><b>CI</b> green on each repo</li>
+      <li><b>+20 155 404 4718</b></li>
+    </ul>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Work</h2>
+      <p>thirteen suites, grouped by what they test</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter projects by area">
+      <button class="chip" aria-pressed="true" data-filter="all">All <span class="n">13</span></button>
+      <button class="chip" aria-pressed="false" data-filter="automation">Automation <span class="n">2</span></button>
+      <button class="chip" aria-pressed="false" data-filter="api">API <span class="n">3</span></button>
+      <button class="chip" aria-pressed="false" data-filter="security">Security <span class="n">2</span></button>
+      <button class="chip" aria-pressed="false" data-filter="data">Data <span class="n">2</span></button>
+      <button class="chip" aria-pressed="false" data-filter="performance">Performance <span class="n">1</span></button>
+      <button class="chip" aria-pressed="false" data-filter="accessibility">Accessibility <span class="n">1</span></button>
+      <button class="chip" aria-pressed="false" data-filter="manual">Manual <span class="n">2</span></button>
+    </div>
+
+    <div class="grid" id="cards">
+
+      <article class="card" data-area="api">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>fleet-delivery-tracking-qa-suite</h3>
+        <p>A delivery-tracking API, shipped in the repo as the system under test, with the suite that breaks it.</p>
+        <ul class="nums"><li>86 cases</li><li class="hot">14 defects</li><li class="ok">70 passing</li></ul>
+        <p class="stack">Python &middot; FastAPI &middot; pytest</p>
+      </article>
+
+      <article class="card" data-area="automation">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>ecommerce-qa-suite</h3>
+        <p>Selenium and pytest with page objects: login, catalogue, four sort orders, product page, cart, checkout.</p>
+        <ul class="nums"><li>39 tests</li><li class="hot">9 defects</li><li class="ok">34 green</li></ul>
+        <p class="stack">Selenium &middot; pytest &middot; POM</p>
+      </article>
+
+      <article class="card" data-area="automation">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>hospital-management-qa-suite</h3>
+        <p>Hospital flows against the live Bahmni demo: registration, beds, dashboard, reports, admin.</p>
+        <ul class="nums"><li>17 tests</li><li class="ok">17 passed</li><li class="hot">2 defects</li></ul>
+        <p class="stack">Selenium &middot; pytest &middot; Bahmni</p>
+      </article>
+
+      <article class="card" data-area="api">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>java-api-test-suite</h3>
+        <p>Six resources on the JDK HTTP client: contract field sets, errors, pagination and latency guards.</p>
+        <ul class="nums"><li>54 tests</li><li class="ok">54 passed</li><li>9.9 s</li></ul>
+        <p class="stack">Java 21 &middot; JUnit 5 &middot; Jackson</p>
+      </article>
+
+      <article class="card" data-area="api">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>api-testing-postman</h3>
+        <p>Postman collection with chained requests and assertions, run by newman in CI.</p>
+        <ul class="nums"><li>12 requests</li><li>29 assertions</li><li class="ok">0 failures</li></ul>
+        <p class="stack">Postman &middot; Newman &middot; CI</p>
+      </article>
+
+      <article class="card" data-area="security">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>api-security-testing-suite</h3>
+        <p>A vulnerable order API with the hardened build beside it: each case asserts secure behaviour.</p>
+        <ul class="nums"><li>13 cases</li><li class="hot">8 findings</li><li class="hot">1 critical</li><li class="ok">0 on hardened</li></ul>
+        <p class="stack">pytest &middot; OWASP API Top 10</p>
+      </article>
+
+      <article class="card" data-area="security">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>container-security-qa-suite</h3>
+        <p>Dockerfile and dependency review with the tools a pipeline uses, then fixed and gated.</p>
+        <ul class="nums"><li>6 lint findings</li><li class="hot">15 CVEs</li><li class="ok">0 critical after fix</li></ul>
+        <p class="stack">hadolint &middot; trivy &middot; GitHub Actions</p>
+      </article>
+
+      <article class="card" data-area="data">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>sql-data-validation</h3>
+        <p>Validation queries, each one written to catch a specific data defect, run in CI.</p>
+        <ul class="nums"><li>8 queries</li><li class="ok">8 checks passing</li></ul>
+        <p class="stack">SQL &middot; GitHub Actions</p>
+      </article>
+
+      <article class="card" data-area="data">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>mongodb-data-validation</h3>
+        <p>Integrity checks against a seeded MongoDB, built so the checks have something to trip on.</p>
+        <ul class="nums"><li>8 checks</li><li class="ok">all passing</li></ul>
+        <p class="stack">MongoDB &middot; Python</p>
+      </article>
+
+      <article class="card" data-area="performance">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>performance-testing-k6</h3>
+        <p>Load, stress and smoke scenarios against a real API, with the measured result rather than an opinion.</p>
+        <ul class="nums"><li>9,177 requests</li><li>p95 84 ms</li><li class="ok">0% failed</li></ul>
+        <p class="stack">k6 &middot; load &middot; stress</p>
+      </article>
+
+      <article class="card" data-area="accessibility">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>accessibility-testing</h3>
+        <p>axe-core audit of the demo shop, gated in CI on serious and critical violations.</p>
+        <ul class="nums"><li>3 pages</li><li>8 violations</li><li class="ok">0 serious</li></ul>
+        <p class="stack">axe-core &middot; Playwright</p>
+      </article>
+
+      <article class="card" data-area="manual">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>lms-qa-suite</h3>
+        <p>LMS cases executed against a live Moodle sandbox: courses, enrolment, assignments, quizzes.</p>
+        <ul class="nums"><li>26 cases</li><li>11 executed</li></ul>
+        <p class="stack">Manual &middot; Moodle</p>
+      </article>
+
+      <article class="card" data-area="manual">
+        <span class="go" aria-hidden="true">&rarr;</span>
+        <h3>qa-testing-portfolio</h3>
+        <p>A full manual cycle on Sauce Demo: test plan, cases, bug reports and a smoke checklist.</p>
+        <ul class="nums"><li>20 cases</li><li class="hot">5 defects</li></ul>
+        <p class="stack">Manual &middot; test design</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <div class="teach">
+      <div class="video">
+        <video controls playsinline preload="none" poster="assets/classroom-poster.jpg" aria-label="Classroom session at SMART Center">
+          <source src="assets/classroom.mp4" type="video/mp4" />
+          Your browser cannot play this clip. <a href="https://github.com/nasser-youssef/nasser-youssef/blob/main/nasser-classroom.mp4">Download it instead</a>.
+        </video>
+      </div>
+      <div>
+        <h2>Teaching</h2>
+        <p>University course instructor at <strong>SMART Center</strong> since January 2025, in Ismailia and Arish.
+           Lectures and practical labs, plus recorded walkthroughs for students who want to go back over a topic.</p>
+        <ul>
+          <li><b>Programming and databases</b> - from first principles to working queries</li>
+          <li><b>Networking and systems analysis</b> - the material behind the exams</li>
+          <li><b>Software engineering</b> - how a project is planned, built and tested</li>
+          <li><b>Calculus for MA 111</b> - the course students ask for twice</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="wrap">
+    <div class="head">
+      <h2>CV</h2>
+      <p>experience, education, certifications</p>
+    </div>
+    <div class="cv">
+      <div>
+        <h3>Experience</h3>
+        <div class="role">
+          <h4>Freelance Software Test Engineer</h4>
+          <p class="meta">Remote &middot; 2023 - present</p>
+          <ul>
+            <li>Manual and automated testing of web applications and REST APIs.</li>
+            <li>Selenium WebDriver, Postman, Jira, Jenkins and Git on day-to-day work.</li>
+            <li>Test design from requirements, defect write-ups with steps to reproduce, regression suites kept green.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h4>University Course Instructor</h4>
+          <p class="meta">SMART Center &middot; Ismailia &amp; Arish &middot; Jan 2025 - present</p>
+          <ul>
+            <li>Lectures and practical labs in programming, DBMS, networking, software engineering and systems analysis.</li>
+            <li>Course material, exercises and recorded walkthroughs for students.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h4>B.Sc. Information Technology</h4>
+          <p class="meta">Sinai University &middot; Ismailia &middot; 2026</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h3>Certifications &amp; training</h3>
+          <ul class="certs">
+            <li><b>Diploma in Software Testing</b><span>Root Academy</span></li>
+            <li><b>Software Testing, manual and automation</b><span>Maaref - with practical training</span></li>
+            <li><b>Selenium WebDriver</b><span>Simplilearn</span></li>
+            <li><b>IT Automation with Python</b><span>Google Career Certificates</span></li>
+            <li><b>Agile Methodology</b><span>Edraak</span></li>
+            <li><b>Penetration Testing</b><span>Maaref</span></li>
+            <li><b>Container Security</b><span>AWS / Simplilearn</span></li>
+            <li><b>CCNA, IoT training</b><span>Cisco &middot; Creativa (ITIDA)</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Skills</h3>
+          <div class="skills">
+            <div class="skill"><b>Testing</b><span>Manual, automation, functional, regression, integration, API, test case design, bug life cycle</span></div>
+            <div class="skill"><b>Automation &amp; tools</b><span>Selenium WebDriver, Postman, Jira, Jenkins, Git, GitHub</span></div>
+            <div class="skill"><b>Programming &amp; database</b><span>Python, Java, SQL, MongoDB, OOP</span></div>
+            <div class="skill"><b>Methodologies</b><span>Agile, SDLC, STLC</span></div>
+            <div class="skill"><b>Languages</b><span>Arabic native &middot; English professional working proficiency</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap foot">
+    <p>Nasser Youssef &middot; QA Engineer &middot; Zagazig, Egypt</p>
+    <div class="links">
+      <a href="https://github.com/nasser-youssef" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:nassernaser2418514@gmail.com">Email</a>
+      <a href="tel:+201554044718">+20 155 404 4718</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll('.chip');
+    var cards = document.querySelectorAll('#cards .card');
+    var links = {};
+    cards.forEach(function (card) {
+      var name = card.querySelector('h3').textContent.trim();
+      links[name] = 'https://github.com/nasser-youssef/' + name;
+      card.addEventListener('click', function (event) {
+        if (event.target.closest('a')) return;
+        window.open(links[name], '_blank', 'noopener');
+      });
+      card.style.cursor = 'pointer';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'link');
+      card.setAttribute('aria-label', name + ' repository');
+      card.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          window.open(links[name], '_blank', 'noopener');
+        }
+      });
+    });
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var area = chip.dataset.filter;
+        chips.forEach(function (other) { other.setAttribute('aria-pressed', String(other === chip)); });
+        cards.forEach(function (card) {
+          card.hidden = area !== 'all' && card.dataset.area !== area;
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
